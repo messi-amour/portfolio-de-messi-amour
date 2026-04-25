@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messi Amour — Ingénieur IA & Développeur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #132038;
+    --navy-card: #162240;
+    --gold: #c8a84b;
+    --gold-light: #e2c97e;
+    --gold-dim: rgba(200,168,75,0.15);
+    --cream: #f5f0e8;
+    --gray: #7a8394;
+    --light: #f8f7f4;
+    --white: #ffffff;
+    --border-dark: rgba(200,168,75,0.18);
+    --border-light: rgba(10,22,40,0.08);
+    --green: #22c55e;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--light); color: var(--navy); font-size: 16px; line-height: 1.7; overflow-x: hidden; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 62px; background: rgba(10,22,40,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-dark); display: flex; align-items: center; padding: 0 6%; justify-content: space-between; }
+  .nav-logo { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.05rem; letter-spacing: 0.05em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  .hero { min-height: 100vh; background: var(--navy); display: flex; align-items: center; padding: 80px 6% 6rem; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; width: 700px; height: 700px; top: -300px; right: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(200,168,75,0.06) 0%, transparent 65%); pointer-events: none; }
+  .hero-line { position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent 0%, var(--gold) 50%, transparent 100%); opacity: 0.4; }
+  .hero-inner { display: grid; grid-template-columns: 1fr auto; gap: 4rem; align-items: center; width: 100%; }
+  .hero-content { animation: fadeUp 0.85s ease both; }
+  .hero-eyebrow { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.8rem; }
+  .hero-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+  .hero-eyebrow span { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.6rem, 5.5vw, 4.2rem); color: var(--white); line-height: 1.12; margin-bottom: 1.6rem; font-weight: 700; }
+  .hero h1 .gold { color: var(--gold); }
+  .hero-desc { color: rgba(255,255,255,0.55); font-size: 1rem; font-weight: 300; max-width: 500px; line-height: 1.85; margin-bottom: 2.4rem; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .btn-gold { background: var(--gold); color: var(--navy); padding: 13px 30px; border-radius: 2px; text-decoration: none; font-weight: 500; font-size: 0.875rem; letter-spacing: 0.04em; transition: background 0.2s, transform 0.15s; display: inline-block; }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-ghost { border: 1px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.75); padding: 13px 30px; border-radius: 2px; text-decoration: none; font-size: 0.875rem; letter-spacing: 0.04em; transition: border-color 0.2s, color 0.2s; display: inline-block; }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-chips { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .chip { font-size: 0.72rem; letter-spacing: 0.07em; color: var(--gold); border: 1px solid var(--border-dark); background: var(--gold-dim); padding: 5px 12px; border-radius: 2px; }
+  .hero-stats { display: flex; flex-direction: column; gap: 2rem; animation: fadeUp 1s 0.15s ease both; }
+  .stat { text-align: right; padding-right: 1.2rem; border-right: 2px solid var(--gold); }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.1rem; color: var(--white); display: block; line-height: 1; }
+  .stat-label { font-size: 0.7rem; color: rgba(255,255,255,0.38); letter-spacing: 0.09em; text-transform: uppercase; }
+
+  section { padding: 6rem 6%; }
+  .section-tag { display: block; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3.2vw, 2.8rem); color: var(--navy); font-weight: 600; margin-bottom: 0.8rem; }
+  .section-sub { color: var(--gray); font-size: 0.97rem; font-weight: 300; max-width: 500px; line-height: 1.8; margin-bottom: 3rem; }
+  .divider { width: 44px; height: 2px; background: var(--gold); margin-bottom: 3rem; }
+
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: start; }
+  .about-text p { color: #3f4a5a; font-size: 0.96rem; line-height: 1.9; margin-bottom: 1.1rem; }
+  .about-text p strong { color: var(--navy); font-weight: 500; }
+  .skills-wrap { margin-top: 2rem; }
+  .skills-title { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.9rem; }
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .sk { background: var(--light); color: var(--navy); border: 1px solid var(--border-light); border-radius: 2px; padding: 5px 13px; font-size: 0.78rem; font-weight: 500; }
+  .sk.hi { background: var(--gold-dim); border-color: rgba(200,168,75,0.3); color: #7a5e1a; }
+  .info-cards { display: flex; flex-direction: column; gap: 1.2rem; }
+  .ic { border-left: 3px solid var(--gold); background: var(--light); border-radius: 0 2px 2px 0; padding: 1.1rem 1.3rem; }
+  .ic-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; display: block; font-weight: 500; }
+  .ic p { color: var(--navy); font-size: 0.9rem; }
+
+  #projets { background: var(--navy); }
+  #projets .section-title { color: var(--white); }
+  #projets .section-sub { color: rgba(255,255,255,0.45); }
+  .projets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
+  .projet-card { background: var(--navy-card); border: 1px solid var(--border-dark); border-radius: 3px; overflow: hidden; transition: border-color 0.25s, transform 0.22s; display: flex; flex-direction: column; }
+  .projet-card:hover { border-color: rgba(200,168,75,0.5); transform: translateY(-5px); }
+  .projet-preview { height: 175px; position: relative; overflow: hidden; background: #0d1f35; }
+  .projet-preview iframe { width: 200%; height: 200%; transform: scale(0.5); transform-origin: top left; border: none; pointer-events: none; position: absolute; top: 0; left: 0; }
+  .projet-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 30%, var(--navy-card) 100%); z-index: 1; }
+  .live-badge { position: absolute; top: 12px; right: 12px; z-index: 2; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3); color: var(--green); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; display: flex; align-items: center; gap: 5px; }
+  .live-dot { width: 5px; height: 5px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+  .projet-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+  .projet-num { font-family: 'Playfair Display', serif; font-size: 0.75rem; color: var(--gold); margin-bottom: 0.5rem; letter-spacing: 0.1em; }
+  .projet-body h3 { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.2rem; margin-bottom: 0.6rem; font-weight: 600; }
+  .projet-body p { color: rgba(255,255,255,0.45); font-size: 0.85rem; line-height: 1.7; flex: 1; margin-bottom: 1.2rem; }
+  .projet-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.3rem; }
+  .pt { font-size: 0.68rem; color: var(--gold); border: 1px solid rgba(200,168,75,0.25); padding: 3px 10px; border-radius: 2px; }
+  .projet-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--gold); font-size: 0.82rem; font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(200,168,75,0.3); padding-bottom: 2px; transition: border-color 0.2s; align-self: flex-start; }
+  .projet-link:hover { border-color: var(--gold); }
+  .projet-link svg { width: 13px; height: 13px; }
+
+  #services { background: var(--light); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+  .svc { background: var(--white); border: 1px solid var(--border-light); border-radius: 2px; padding: 1.8rem; position: relative; overflow: hidden; transition: transform 0.2s, border-color 0.25s; }
+  .svc::after { content: ''; position: absolute; top: 0; left: 0; width: 0; height: 3px; background: var(--gold); transition: width 0.35s ease; }
+  .svc:hover::after { width: 100%; }
+  .svc:hover { transform: translateY(-3px); border-color: rgba(200,168,75,0.2); }
+  .svc-icon { width: 42px; height: 42px; background: var(--cream); border-radius: 2px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.1rem; }
+  .svc-icon svg { width: 19px; height: 19px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+  .svc h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; margin-bottom: 0.6rem; color: var(--navy); font-weight: 600; }
+  .svc p { color: var(--gray); font-size: 0.85rem; line-height: 1.75; }
+
+  #tarifs { background: var(--white); }
+  .tarifs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem; max-width: 840px; }
+  .tc { border: 1px solid var(--border-light); border-radius: 2px; padding: 1.8rem; position: relative; transition: transform 0.2s; }
+  .tc:hover { transform: translateY(-3px); }
+  .tc.feat { background: var(--navy); border-color: var(--gold); }
+  .tc-badge { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--navy); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 14px; border-radius: 2px; white-space: nowrap; }
+  .tc-name { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.7rem; }
+  .tc-price { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; line-height: 1; margin-bottom: 0.2rem; color: var(--navy); }
+  .tc.feat .tc-price { color: var(--white); }
+  .tc-period { font-size: 0.78rem; color: var(--gray); margin-bottom: 1.4rem; }
+  .tc.feat .tc-period { color: rgba(255,255,255,0.4); }
+  .tc-features { list-style: none; margin-bottom: 1.8rem; }
+  .tc-features li { font-size: 0.84rem; padding: 0.45rem 0; border-bottom: 1px solid rgba(10,22,40,0.05); display: flex; align-items: center; gap: 0.6rem; color: #3f4a5a; }
+  .tc.feat .tc-features li { color: rgba(255,255,255,0.7); border-bottom-color: rgba(255,255,255,0.06); }
+  .tc-features li::before { content: ''; width: 5px; height: 5px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+  .tc-btn { display: block; text-align: center; padding: 11px; border-radius: 2px; font-size: 0.83rem; font-weight: 500; text-decoration: none; letter-spacing: 0.04em; transition: all 0.2s; }
+  .tc:not(.feat) .tc-btn { border: 1px solid var(--navy); color: var(--navy); }
+  .tc:not(.feat) .tc-btn:hover { background: var(--navy); color: var(--white); }
+  .tc.feat .tc-btn { background: var(--gold); color: var(--navy); }
+  .tc.feat .tc-btn:hover { background: var(--gold-light); }
+
+  #contact { background: var(--navy); text-align: center; }
+  #contact .section-title { color: var(--white); }
+  #contact .section-sub { color: rgba(255,255,255,0.45); margin: 0 auto 3rem; }
+  #contact .divider { margin: 0 auto 3rem; }
+  .contact-box { max-width: 500px; margin: 0 auto; background: var(--navy-card); border: 1px solid var(--border-dark); border-radius: 3px; padding: 2.2rem; }
+  .ci { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: left; }
+  .ci:last-child { border-bottom: none; }
+  .ci-icon { width: 38px; height: 38px; background: var(--gold-dim); border-radius: 2px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ci-icon svg { width: 17px; height: 17px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+  .ci-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.3); display: block; margin-bottom: 2px; }
+  .ci-val { color: var(--white); font-size: 0.9rem; text-decoration: none; transition: color 0.2s; }
+  .ci-val:hover { color: var(--gold); }
+  .wa-btn { display: inline-flex; align-items: center; gap: 0.6rem; background: #22c55e; color: var(--white); padding: 13px 30px; border-radius: 2px; text-decoration: none; font-weight: 500; font-size: 0.88rem; margin-top: 2rem; transition: opacity 0.2s, transform 0.15s; }
+  .wa-btn:hover { opacity: 0.88; transform: translateY(-2px); }
+
+  footer { background: #060e1c; padding: 1.8rem 6%; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border-dark); }
+  .footer-logo { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 0.95rem; }
+  .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.2); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 820px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-stats { display: none; }
+    .nav-links { display: none; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Messi Amour</div>
+  <ul class="nav-links">
+    <li><a href="#about">Profil</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#tarifs">Tarifs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-dot"></div>
+        <span>Disponible — Freelance </span>
+      </div>
+      <h1>Futur <span class="gold">Ingénieur IA</span><br>&amp; Développeur Web</h1>
+      <p class="hero-desc">Étudiant en Intelligence Artificielle basé à Brazzaville. Je conçois des sites web et des stratégies digitales qui allient technologie et impact concret.</p>
+      <div class="hero-ctas">
+        <a href="#projets" class="btn-gold">Voir mes projets</a>
+        <a href="#contact" class="btn-ghost">Me contacter</a>
+      </div>
+      <div class="hero-chips">
+        <span class="chip">Intelligence Artificielle</span>
+        <span class="chip">Développement Web</span>
+        <span class="chip">Community Management</span>
+        <span class="chip">Brazzaville · Congo</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">2+</span><span class="stat-label">Projets live</span></div>
+      <div class="stat"><span class="stat-num">IA</span><span class="stat-label">Spécialisation</span></div>
+      <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Autodidacte</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="reveal">
+    <span class="section-tag">Qui suis-je</span>
+    <h2 class="section-title">Profil & Compétences</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>Je suis <strong>Messi Amour</strong>, étudiant en Intelligence Artificielle à Brazzaville. Mon objectif est clair : devenir <strong>ingénieur IA</strong> capable de construire des systèmes intelligents qui résolvent des problèmes réels, notamment sur le continent africain.</p>
+      <p>En parallèle de ma formation, j'ai conçu et déployé plusieurs <strong>projets web concrets</strong> de zéro — des sites fonctionnels accessibles en ligne.</p>
+      <p>Je propose également des services de <strong>community management</strong> et de stratégie digitale aux entreprises locales, en combinant créativité et rigueur analytique issue de ma formation en IA.</p>
+      <div class="skills-wrap">
+        <p class="skills-title">Compétences</p>
+        <div class="skills-grid">
+          <span class="sk hi">Intelligence Artificielle</span>
+          <span class="sk hi">Machine Learning</span>
+          <span class="sk hi">Python</span>
+          <span class="sk">HTML / CSS / JS</span>
+          <span class="sk">Développement Web</span>
+          <span class="sk">GitHub</span>
+          <span class="sk">Community Management</span>
+          <span class="sk">Facebook Ads</span>
+          <span class="sk">TikTok Marketing</span>
+          <span class="sk">Canva</span>
+          <span class="sk">Copywriting</span>
+          <span class="sk">Stratégie digitale</span>
+        </div>
+      </div>
+    </div>
+    <div class="info-cards">
+      <div class="ic"><span class="ic-label">Formation</span><p>Étudiant en Intelligence Artificielle — Brazzaville, Congo</p></div>
+      <div class="ic"><span class="ic-label">Objectif</span><p>Devenir ingénieur IA · Construire des solutions tech en Afrique</p></div>
+      <div class="ic"><span class="ic-label">Projets réalisés</span><p>ExService 2.0 · GlobeTrek Agency — déployés sur GitHub Pages</p></div>
+      <div class="ic"><span class="ic-label">Disponibilité</span><p>Freelance · Missions à distance</p></div>
+      <div class="ic"><span class="ic-label">Contact direct</span><p>messiamourj@gmail.com · +242 06 548 73 36</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="reveal">
+    <span class="section-tag">Mes réalisations</span>
+    <h2 class="section-title" style="color:var(--white)">Projets Live</h2>
+    <p class="section-sub">Sites web conçus et déployés de A à Z — accessibles en ligne dès maintenant.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="projets-grid reveal">
+
+    <div class="projet-card">
+      <div class="projet-preview">
+        <!-- <iframe src="https://messi-amour.github.io/ExService/" title="Aperçu ExService" loading="lazy" scrolling="no" tabindex="-1"></iframe> -->
+        <div class="projet-overlay"></div>
+        <div class="live-badge"><div class="live-dot"></div>Live</div>
+      </div>
+      <div class="projet-body">
+        <div class="projet-num">Projet 01</div>
+        <h3>ExService 2.0</h3>
+        <p>Plateforme de marketing TikTok pour les entreprises congolaises. Gestion de compte, création de contenu vidéo et stratégie de croissance organique sans publicité payante.</p>
+        <div class="projet-tags">
+          <span class="pt">HTML/CSS/JS</span><span class="pt">TikTok Marketing</span><span class="pt">Community Mgmt</span>
+        </div>
+        <a href="https://messi-amour.github.io/ExService/" target="_blank" class="projet-link">
+          Voir le projet
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="projet-card">
+      <div class="projet-preview">
+        <!-- <iframe src="https://messi-amour.github.io/Globetrek/" title="Aperçu GlobeTrek" loading="lazy" scrolling="no" tabindex="-1"></iframe> -->
+        <div class="projet-overlay"></div>
+        <div class="live-badge"><div class="live-dot"></div>Live</div>
+      </div>
+      <div class="projet-body">
+        <div class="projet-num">Projet 02</div>
+        <h3>GlobeTrek ✈</h3>
+        <p>Site web complet pour une agence de voyage internationale. Présentation de destinations mondiales — Paris, Tokyo, Dubai, New York — avec offres économiques, confort et premium.</p>
+        <div class="projet-tags">
+          <span class="pt">HTML/CSS/JS</span><span class="pt">UI Design</span><span class="pt">Agence voyage</span>
+        </div>
+        <a href="https://messi-amour.github.io/Globetrek/" target="_blank" class="projet-link">
+          Voir le projet
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="projet-card" style="opacity:0.55;">
+      <div class="projet-preview" style="display:flex;align-items:center;justify-content:center;">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(200,168,75,0.3)" stroke-width="1"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        <div class="live-badge" style="background:rgba(100,100,100,0.12);border-color:rgba(255,255,255,0.08);color:rgba(255,255,255,0.3);">En cours</div>
+      </div>
+      <div class="projet-body">
+        <div class="projet-num">Projet 03</div>
+        <h3 style="color:rgba(255,255,255,0.4);">Projet IA — Bientôt</h3>
+        <p>Application d'intelligence artificielle en cours de développement. Machine learning appliqué à un problème concret de la vie quotidienne en Afrique.</p>
+        <div class="projet-tags">
+          <span class="pt" style="opacity:0.4;">Python</span><span class="pt" style="opacity:0.4;">Machine Learning</span><span class="pt" style="opacity:0.4;">IA</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="services">
+  <div class="reveal">
+    <span class="section-tag">Ce que je propose</span>
+    <h2 class="section-title">Services</h2>
+    <p class="section-sub">Développement web, IA et stratégie digitale pour les entreprises locales et les projets ambitieux.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="services-grid reveal">
+    <div class="svc">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+      <h3>Développement Web</h3>
+      <p>Création de sites web professionnels, landing pages et applications web responsive — déployés sur GitHub Pages ou hébergement dédié.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+      <h3>Intelligence Artificielle</h3>
+      <p>Développement de modèles de machine learning, automatisation intelligente et intégration d'outils IA dans vos projets et workflows.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2"/></svg></div>
+      <h3>Community Management</h3>
+      <p>Gestion des réseaux sociaux, création de contenu visuel, stratégie éditoriale sur Facebook, Instagram, TikTok et WhatsApp Business.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+      <h3>Stratégie & Analyse</h3>
+      <p>Audit de présence digitale, recommandations stratégiques et rapports de performance basés sur les données réelles de vos plateformes.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="reveal">
+    <span class="section-tag">Investissement</span>
+    <h2 class="section-title">Tarifs Community Management</h2>
+    <p class="section-sub">Offres transparentes et accessibles. Développement web et projets IA sur devis.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="tarifs-grid reveal">
+    <div class="tc">
+      <div class="tc-name">Starter</div>
+      <div class="tc-price">25 000</div>
+      <div class="tc-period">FCFA / mois</div>
+      <ul class="tc-features">
+        <li>3 posts par semaine</li>
+        <li>Visuels professionnels</li>
+        <li>1 plateforme</li>
+        <li>Réponse aux commentaires</li>
+      </ul>
+      <a href="#contact" class="tc-btn">Commencer</a>
+    </div>
+    <div class="tc feat">
+      <div class="tc-badge">Le plus choisi</div>
+      <div class="tc-name">Standard</div>
+      <div class="tc-price">50 000</div>
+      <div class="tc-period">FCFA / mois</div>
+      <ul class="tc-features">
+        <li>5 posts par semaine</li>
+        <li>Stories régulières</li>
+        <li>2 plateformes</li>
+        <li>Rapport mensuel</li>
+        <li>WhatsApp Business</li>
+      </ul>
+      <a href="#contact" class="tc-btn">Commencer</a>
+    </div>
+    <div class="tc">
+      <div class="tc-name">Premium</div>
+      <div class="tc-price">100 000+</div>
+      <div class="tc-period">FCFA / mois</div>
+      <ul class="tc-features">
+        <li>Publication quotidienne</li>
+        <li>Toutes plateformes</li>
+        <li>Facebook Ads géré</li>
+        <li>Stratégie IA intégrée</li>
+        <li>Suivi hebdomadaire</li>
+      </ul>
+      <a href="#contact" class="tc-btn">Me contacter</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="reveal">
+    <span class="section-tag">Travaillons ensemble</span>
+    <h2 class="section-title">Me Contacter</h2>
+    <p class="section-sub">Disponible pour des missions freelance et des projets IA.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="contact-box reveal">
+    <div class="ci">
+      <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.37a16 16 0 0 0 6 6l1.27-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+      <div><span class="ci-label">WhatsApp</span><a href="https://wa.me/242065487336" class="ci-val" target="_blank">+242 06 548 73 36</a></div>
+    </div>
+    <div class="ci">
+      <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+      <div><span class="ci-label">Email</span><a href="mailto:messiamourj@gmail.com" class="ci-val">messiamourj@gmail.com</a></div>
+    </div>
+    <div class="ci">
+      <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div>
+      <div><span class="ci-label">GitHub</span><a href="https://github.com/messi-amour" class="ci-val" target="_blank">github.com/messi-amour</a></div>
+    </div>
+    <div class="ci">
+      <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div><span class="ci-label">Localisation</span><span class="ci-val">Brazzaville, République du Congo</span></div>
+    </div>
+  </div>
+  <a href="https://wa.me/242065487336?text=Bonjour%20Messi%2C%20j'ai%20vu%20votre%20portfolio%20et%20je%20voudrais%20discuter%20d'une%20collaboration." class="wa-btn reveal" target="_blank">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+    Démarrer une conversation
+  </a>
+</section>
+
+<footer>
+  <div class="footer-logo">Messi Amour</div>
+  <div class="footer-copy">© 2026 · Futur Ingénieur IA · Brazzaville, Congo</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
